@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IronFit SaaS - Plan Manager &amp; Fitness Recommendations</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#bbcabf",
+            "on-secondary-container": "#adb4ce",
+            "secondary-fixed": "#dae2fd",
+            "on-tertiary": "#00354a",
+            "secondary-container": "#3f465c",
+            "on-error": "#690005",
+            "tertiary": "#7bd0ff",
+            "tertiary-fixed": "#c4e7ff",
+            "surface-dim": "#12131a",
+            "on-primary-fixed-variant": "#005236",
+            "primary-container": "#10b981",
+            "primary-fixed": "#6ffbbe",
+            "on-background": "#e3e1ec",
+            "surface-container-highest": "#33343c",
+            "primary": "#4edea3",
+            "surface-bright": "#383941",
+            "error": "#ffb4ab",
+            "outline": "#86948a",
+            "inverse-on-surface": "#2f3038",
+            "error-container": "#93000a",
+            "on-error-container": "#ffdad6",
+            "surface": "#12131a",
+            "surface-tint": "#4edea3",
+            "on-tertiary-container": "#003e55",
+            "on-primary-container": "#00422b",
+            "surface-container": "#1e1f26",
+            "on-tertiary-fixed": "#001e2c",
+            "surface-container-high": "#292931",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "surface-variant": "#33343c",
+            "on-surface": "#e3e1ec",
+            "on-primary-fixed": "#002113",
+            "on-primary": "#003824",
+            "on-tertiary-fixed-variant": "#004c69",
+            "inverse-surface": "#e3e1ec",
+            "outline-variant": "#3c4a42",
+            "tertiary-container": "#19aee8",
+            "inverse-primary": "#006c49",
+            "secondary": "#bec6e0",
+            "secondary-fixed-dim": "#bec6e0",
+            "background": "#12131a",
+            "on-secondary-fixed-variant": "#3f465c",
+            "surface-container-low": "#1a1b22",
+            "surface-container-lowest": "#0d0e15",
+            "on-secondary": "#283044",
+            "primary-fixed-dim": "#4edea3",
+            "on-secondary-fixed": "#131b2e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "32px",
+            "gutter": "24px",
+            "space-sm": "8px",
+            "space-md": "16px",
+            "space-lg": "24px",
+            "space-xs": "4px",
+            "margin": "32px"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-lg": ["Lexend"],
+            "headline-sm": ["Lexend"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Lexend"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lexend:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      background-color: #12131a;
+      color: #e3e1ec;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Lexend', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-background min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/20 dark:border-outline-variant/20 flex flex-col justify-between h-screen w-[260px] z-40 transition-all duration-200">
+<div>
+<!-- Header / Brand -->
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-semibold text-on-surface dark:text-on-surface">IronFit Gym</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Downtown Location</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="px-3 space-y-1">
+<!-- Overview -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<!-- Members -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Members</span>
+</a>
+<!-- Plans (Active Intent Match) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-primary font-bold border-l-4 border-primary bg-surface-container dark:bg-surface-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">card_membership</span>
+<span class="font-label-md text-label-md">Plans</span>
+</a>
+<!-- Attendance -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">how_to_reg</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<!-- Payments -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<!-- Reports -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<!-- Staff -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-label-md text-label-md">Staff</span>
+</a>
+<!-- Settings -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<!-- User Profile Footer -->
+<div class="p-4 border-t border-outline-variant/20 flex items-center gap-3 bg-surface-container-low">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Professional studio headshot of a gym administrator wearing a dark button-down shirt with a confident, welcoming expression inside a modern fitness facility with soft ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRObCTPMNl30UtftD1KGxLjH3iDkVdVGmdSE8wLrl0x3399LRPkHD-2whRlf8tEi8QCGQVbzOv1jtjE-plZb5ZGuL4YEN2NQMBMzLlQ5AD1wU1Nz0EUlPFYYFlLpdaoinhepFiuVIl0jmQzEaAZwJbDbGV0o6-zEVPbimx43FcprCxhjSubcSCRY-z7Fp32xS3A00hqs8m1qh15Uti4FD04Ptm0njkRLWeq156e0g"/>
+<div class="flex-1 min-w-0">
+<p class="font-label-lg text-label-lg font-semibold text-on-surface truncate">Alex Rivera</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Gym Admin Avatar</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="pl-[260px] flex flex-col flex-1 min-h-screen">
+<!-- TopNavBar Shell -->
+<header class="sticky top-0 w-full h-16 bg-surface dark:bg-surface border-b border-outline-variant/20 dark:border-outline-variant/20 flex justify-between items-center px-8 w-full z-30">
+<div class="flex items-center gap-4 flex-1">
+<span class="text-headline-sm font-headline-sm text-primary dark:text-primary font-bold">IronFit SaaS</span>
+<div class="relative max-w-md w-full ml-6">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="w-full bg-surface-container border border-outline-variant/30 rounded-xl pl-10 pr-4 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary transition-colors" placeholder="Search members, plans, recommendations..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-xl bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-6 w-[1px] bg-outline-variant/30 mx-2"></div>
+<div class="flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Close up profile picture of a fitness SaaS manager smiling warmly in a brightly lit urban gym environment, high-end professional corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVCg5BTU2ZVg7Hyt_Xzb3oZg6pxifS8t1nHZWmkm_UAU4ICD_fD0pbXW6echYyf37YP7SD-c2JhgK3YkWL_WhS0MtR430C4H0do2rFx4FSUlH46lw66aDfSkpCG0uL0QzV3I5jW2-cgFP88dMd7FLIEIsa8c7pkF_C42YXVW6sZpDmOZP2Hk7UMVwJgyd11D_gT7_h9jiz4GDOMnowNYXAtD9EJ_dfaTgbsrtFTuI"/>
+<span class="font-label-lg text-label-lg font-medium text-on-surface">Alex R.</span>
+</div>
+</div>
+</header>
+<!-- Canvas Workspace -->
+<main class="flex-1 p-8 space-y-8 bg-surface">
+<!-- Page Header & Tab Navigation -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Plan Manager &amp; Fitness Recommendations</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Configure subscription tiers and manage coach-approved AI workout recommendations.</p>
+</div>
+<!-- Tab Selector Switcher -->
+<div class="flex items-center bg-surface-container p-1 rounded-xl border border-outline-variant/20">
+<button class="px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all duration-200 bg-primary text-on-primary shadow-sm flex items-center gap-2" id="btn-tab-1" onclick="switchTab(1)">
+<span class="material-symbols-outlined text-sm">card_membership</span>
+            Membership Plans
+          </button>
+<button class="px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all duration-200 text-on-surface-variant hover:text-on-surface flex items-center gap-2" id="btn-tab-2" onclick="switchTab(2)">
+<span class="material-symbols-outlined text-sm">psychology</span>
+            Fitness &amp; AI Recs
+          </button>
+</div>
+</div>
+<!-- TAB 1: MEMBERSHIP PLANS & PRICING -->
+<div class="space-y-6" id="tab-content-1">
+<!-- Action Toolbar -->
+<div class="flex justify-between items-center bg-surface-container-low p-4 rounded-xl border border-outline-variant/20">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Active Tiers (3)</span>
+<span class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-container/20 text-primary">All Systems Operational</span>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-xl font-label-lg text-label-lg font-semibold flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+            Create New Plan
+          </button>
+</div>
+<!-- Plans Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Plan Card 1: Annual VIP -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/20 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl pointer-events-none"></div>
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 rounded-full text-label-sm font-label-sm bg-primary-container/20 text-primary uppercase tracking-wider font-bold">VIP Tier</span>
+<div class="flex gap-1">
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:text-primary transition-colors" title="Edit Plan">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:text-error transition-colors" title="Archive Plan">
+<span class="material-symbols-outlined text-sm">archive</span>
+</button>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Annual VIP Membership</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Full access to downtown facility, unlimited guest passes, and AI coaching analytics.</p>
+<div class="mt-6 flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">$1,200</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ year</span>
+</div>
+<div class="mt-6 space-y-3 pt-6 border-t border-outline-variant/20">
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">Active Subscribers</span>
+<span class="text-on-surface font-semibold">342 members</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">Renewal Rate</span>
+<span class="text-primary font-semibold">94.2%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 mt-2 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 85%"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant/20 flex items-center justify-between text-label-md text-on-surface-variant">
+<span>Updated 2 days ago</span>
+<span class="text-primary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span> Active
+              </span>
+</div>
+</div>
+<!-- Plan Card 2: Monthly Pro -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/20 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 rounded-full text-label-sm font-label-sm bg-secondary-container text-on-secondary-container uppercase tracking-wider font-bold">Standard Pro</span>
+<div class="flex gap-1">
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:text-primary transition-colors" title="Edit Plan">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:text-error transition-colors" title="Archive Plan">
+<span class="material-symbols-outlined text-sm">archive</span>
+</button>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Monthly Pro Plan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Standard gym access during all operational hours with standard locker room privileges.</p>
+<div class="mt-6 flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">$119</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ month</span>
+</div>
+<div class="mt-6 space-y-3 pt-6 border-t border-outline-variant/20">
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">Active Subscribers</span>
+<span class="text-on-surface font-semibold">815 members</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">Renewal Rate</span>
+<span class="text-primary font-semibold">88.5%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 mt-2 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 65%"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant/20 flex items-center justify-between text-label-md text-on-surface-variant">
+<span>Updated 1 week ago</span>
+<span class="text-primary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span> Active
+              </span>
+</div>
+</div>
+<!-- Plan Card 3: Quarterly Fit -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/20 flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-all">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-container text-on-tertiary-container uppercase tracking-wider font-bold">Seasonal</span>
+<div class="flex gap-1">
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:text-primary transition-colors" title="Edit Plan">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:text-error transition-colors" title="Archive Plan">
+<span class="material-symbols-outlined text-sm">archive</span>
+</button>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Quarterly Fit Pass</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Flexible 3-month commitment designed for seasonal athletes and focused fitness blocks.</p>
+<div class="mt-6 flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">$329</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ quarter</span>
+</div>
+<div class="mt-6 space-y-3 pt-6 border-t border-outline-variant/20">
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">Active Subscribers</span>
+<span class="text-on-surface font-semibold">142 members</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">Renewal Rate</span>
+<span class="text-primary font-semibold">79.1%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 mt-2 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 45%"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant/20 flex items-center justify-between text-label-md text-on-surface-variant">
+<span>Updated 3 weeks ago</span>
+<span class="text-primary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span> Active
+              </span>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 2: FITNESS PROFILES & WORKOUT RECOMMENDATIONS -->
+<div class="space-y-6 hidden" id="tab-content-2">
+<!-- Summary Stats Banner -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="bg-surface-container p-5 rounded-xl border border-outline-variant/20">
+<p class="font-label-md text-label-md text-on-surface-variant">AI Consent Granted</p>
+<div class="flex items-center justify-between mt-2">
+<h4 class="font-headline-md text-headline-md text-on-surface font-bold">1,084</h4>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-primary-container/20 text-primary">82% of total</span>
+</div>
+</div>
+<div class="bg-surface-container p-5 rounded-xl border border-outline-variant/20">
+<p class="font-label-md text-label-md text-on-surface-variant">Primary Goal: Hypertrophy</p>
+<div class="flex items-center justify-between mt-2">
+<h4 class="font-headline-md text-headline-md text-on-surface font-bold">540</h4>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-secondary-container text-on-secondary-container">Most Popular</span>
+</div>
+</div>
+<div class="bg-surface-container p-5 rounded-xl border border-outline-variant/20">
+<p class="font-label-md text-label-md text-on-surface-variant">Pending Coach Approvals</p>
+<div class="flex items-center justify-between mt-2">
+<h4 class="font-headline-md text-headline-md text-primary font-bold">18</h4>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-tertiary-container/20 text-tertiary">Action Req.</span>
+</div>
+</div>
+<div class="bg-surface-container p-5 rounded-xl border border-outline-variant/20">
+<p class="font-label-md text-label-md text-on-surface-variant">AI Recommendation Accuracy</p>
+<div class="flex items-center justify-between mt-2">
+<h4 class="font-headline-md text-headline-md text-on-surface font-bold">96.8%</h4>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-primary-container/20 text-primary">+1.4% this mo</span>
+</div>
+</div>
+</div>
+<!-- Detailed Profiles & Workout Recommendations Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column: Member Fitness Profiles -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/20 lg:col-span-1 space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Recent Member Profiles</h3>
+<span class="text-label-sm text-on-surface-variant">Showing active consent</span>
+</div>
+<div class="space-y-3">
+<!-- Member Profile Item 1 -->
+<div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/10 hover:border-primary/40 cursor-pointer transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of an athletic young woman with dark hair tied back in a ponytail, wearing a grey athletic tank top inside a modern gym with professional studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK3AZOea_jtpeOeWoCemNFt_Nsyta3WfY4TU8bBdYcpI1zj9GTYPsD-CKwIhdMi4E-qIof5SbMuShzumvZx1dlFvKwQYLrRhYsHjG5a2ZjptN6KRpd9ZpssHvvfgYcVlLwR7CI9XnXrpNmRQOX9FWG5SchFgMa85ZmGh-uQpL0_LsXGsyWCrpBDbA_i9-BKT9rMO0qB1Vpq53WZ382leFb1aQi6qjtEIk1dp_Y-Ik"/>
+<div>
+<h4 class="font-label-lg text-label-lg font-semibold text-on-surface">Sarah Jenkins</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Goal: Hypertrophy &amp; Tone</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-primary-container/20 text-primary">Consent: Yes</span>
+</div>
+<div class="mt-3 flex justify-between items-center text-label-md text-on-surface-variant pt-2 border-t border-outline-variant/10">
+<span>Progress: <strong class="text-on-surface">+12% strength</strong></span>
+<span class="text-primary font-medium">View Plan →</span>
+</div>
+</div>
+<!-- Member Profile Item 2 -->
+<div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/10 hover:border-primary/40 cursor-pointer transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Close up portrait of a focused male athlete in his late 20s with a beard, wearing a black athletic t-shirt in a well-equipped gym with dramatic side lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyAPPTl7dQ_DwOTUEGNG-49DCrFMlSiG5oJjW8mzxMgk-0xqdt4dt6glArtTFHuZJyguJbvBadJ6wHuoJst9MyCIjmvtJ4llLUejPLxvu3PzhNztndemY_R9--J2Yq_88oJGm6WcqKcE5IWzKynYUpmaM6rVXgBTjg7lyNI4kofSjkQrgr-iicCWlLXPa3kl0Lwymuz9zSCuDHO_h1HjGnZW52OWTiB0jGS2XpwGY"/>
+<div>
+<h4 class="font-label-lg text-label-lg font-semibold text-on-surface">Marcus Vance</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Goal: Raw Strength (Powerlifting)</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-primary-container/20 text-primary">Consent: Yes</span>
+</div>
+<div class="mt-3 flex justify-between items-center text-label-md text-on-surface-variant pt-2 border-t border-outline-variant/10">
+<span>Progress: <strong class="text-on-surface">+18% squat</strong></span>
+<span class="text-primary font-medium">View Plan →</span>
+</div>
+</div>
+<!-- Member Profile Item 3 -->
+<div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/10 hover:border-primary/40 cursor-pointer transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Professional studio portrait of an energetic fitness enthusiast smiling, wearing a blue sportswear top against a clean minimal background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpI-mp1HcHAAVLL3uyjrpcCbPMN0pSKrtz0En4N2xLSqMOtLE5wKVtn8k6en361ubxXBgtk2gApNBvBn1SwY6-pO4bl0QN-hqKnyo3Us_W11vRRaBos9bboA6Jn50L4ci3kgao75FM1hs7x_x1gNeHGBytXWV8mFCW-od7izFr3WSWGdi2Bjz4gqhL0Y9GOxASFIptefa4CAYfJcCakfjrgiDFvsJH5y74a4BWbX0"/>
+<div>
+<h4 class="font-label-lg text-label-lg font-semibold text-on-surface">Elena Rostova</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Goal: Fat Loss &amp; Endurance</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-error-container text-on-error-container">Consent: Pending</span>
+</div>
+<div class="mt-3 flex justify-between items-center text-label-md text-on-surface-variant pt-2 border-t border-outline-variant/10">
+<span>Progress: <strong class="text-on-surface">Baseline</strong></span>
+<span class="text-on-surface-variant font-medium">Request Consent</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Explainable AI Workout Suggestions & Coach Approval State -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/20 lg:col-span-2 space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Explainable AI Workout Generator</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Generated based on recent telemetry, recovery metrics, and stated hypertrophy targets.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-container text-on-tertiary-container font-semibold">Coach Approval: Pending</span>
+</div>
+</div>
+<!-- AI Explanation Box -->
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/20 space-y-2">
+<div class="flex items-center gap-2 text-primary font-label-lg text-label-lg font-semibold">
+<span class="material-symbols-outlined text-sm">psychology</span>
+                Why this routine?
+              </div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Sarah's heart rate variability (HRV) has improved by 14% over the last 10 days, indicating superior central nervous system recovery. The AI recommends increasing progressive overload on compound movements by 5% with an emphasis on time-under-tension for the hypertrophy block.
+              </p>
+</div>
+<!-- Workout Program Breakdown -->
+<div class="space-y-3">
+<h4 class="font-label-lg text-label-lg font-semibold text-on-surface">Recommended Routine: Upper Body Hypertrophy (Block 3)</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/10">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">1. Barbell Bench Press</span>
+<span class="text-primary font-label-md">4 sets × 8-10 reps</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Target RPE: 8.5 • Rest: 90s</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/10">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">2. Weighted Pull-Ups</span>
+<span class="text-primary font-label-md">3 sets × 6-8 reps</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Target RPE: 9.0 • Rest: 120s</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/10">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">3. Incline Dumbbell Press</span>
+<span class="text-primary font-label-md">3 sets × 10-12 reps</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Target RPE: 8.0 • Rest: 60s</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/10">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">4. Cable Lateral Raises</span>
+<span class="text-primary font-label-md">4 sets × 12-15 reps</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Target RPE: 9.0 • Rest: 45s</p>
+</div>
+</div>
+</div>
+<!-- Coach Approval Actions -->
+<div class="pt-4 border-t border-outline-variant/20 flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+                Requires head trainer sign-off before publishing to member app.
+              </div>
+<div class="flex gap-3">
+<button class="px-4 py-2 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-lg text-label-lg font-medium transition-colors">
+                  Request Revision
+                </button>
+<button class="px-6 py-2 rounded-xl bg-primary hover:bg-primary/90 text-on-primary font-label-lg text-label-lg font-semibold transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">check</span>
+                  Approve &amp; Push to Member
+                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Interactive Script for Tab Switching -->
+<script>
+    function switchTab(tabNumber) {
+      const btn1 = document.getElementById('btn-tab-1');
+      const btn2 = document.getElementById('btn-tab-2');
+      const content1 = document.getElementById('tab-content-1');
+      const content2 = document.getElementById('tab-content-2');
+
+      if (tabNumber === 1) {
+        btn1.className = "px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all duration-200 bg-primary text-on-primary shadow-sm flex items-center gap-2";
+        btn2.className = "px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all duration-200 text-on-surface-variant hover:text-on-surface flex items-center gap-2";
+        content1.classList.remove('hidden');
+        content2.classList.add('hidden');
+      } else {
+        btn2.className = "px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all duration-200 bg-primary text-on-primary shadow-sm flex items-center gap-2";
+        btn1.className = "px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all duration-200 text-on-surface-variant hover:text-on-surface flex items-center gap-2";
+        content2.classList.remove('hidden');
+        content1.classList.add('hidden');
+      }
+    }
+  </script>
+</body></html>

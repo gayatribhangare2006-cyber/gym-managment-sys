@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IronFit Gym SaaS - Front-Desk Check-In</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lexend:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "on-surface-variant": "#bbcabf",
+              "on-secondary-container": "#adb4ce",
+              "secondary-fixed": "#dae2fd",
+              "on-tertiary": "#00354a",
+              "secondary-container": "#3f465c",
+              "on-error": "#690005",
+              "tertiary": "#7bd0ff",
+              "tertiary-fixed": "#c4e7ff",
+              "surface-dim": "#12131a",
+              "on-primary-fixed-variant": "#005236",
+              "primary-container": "#10b981",
+              "primary-fixed": "#6ffbbe",
+              "on-background": "#e3e1ec",
+              "surface-container-highest": "#33343c",
+              "primary": "#4edea3",
+              "surface-bright": "#383941",
+              "error": "#ffb4ab",
+              "outline": "#86948a",
+              "inverse-on-surface": "#2f3038",
+              "error-container": "#93000a",
+              "on-error-container": "#ffdad6",
+              "surface": "#12131a",
+              "surface-tint": "#4edea3",
+              "on-tertiary-container": "#003e55",
+              "on-primary-container": "#00422b",
+              "surface-container": "#1e1f26",
+              "on-tertiary-fixed": "#001e2c",
+              "surface-container-high": "#292931",
+              "tertiary-fixed-dim": "#7bd0ff",
+              "surface-variant": "#33343c",
+              "on-surface": "#e3e1ec",
+              "on-primary-fixed": "#002113",
+              "on-primary": "#003824",
+              "on-tertiary-fixed-variant": "#004c69",
+              "inverse-surface": "#e3e1ec",
+              "outline-variant": "#3c4a42",
+              "tertiary-container": "#19aee8",
+              "inverse-primary": "#006c49",
+              "secondary": "#bec6e0",
+              "secondary-fixed-dim": "#bec6e0",
+              "background": "#12131a",
+              "on-secondary-fixed-variant": "#3f465c",
+              "surface-container-low": "#1a1b22",
+              "surface-container-lowest": "#0d0e15",
+              "on-secondary": "#283044",
+              "primary-fixed-dim": "#4edea3",
+              "on-secondary-fixed": "#131b2e"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.125rem",
+              "lg": "0.25rem",
+              "xl": "0.5rem",
+              "full": "0.75rem"
+            },
+            "spacing": {
+              "space-xl": "32px",
+              "gutter": "24px",
+              "space-sm": "8px",
+              "space-md": "16px",
+              "space-lg": "24px",
+              "space-xs": "4px",
+              "margin": "32px"
+            },
+            "fontFamily": {
+              "label-md": ["Inter"],
+              "headline-lg": ["Lexend"],
+              "headline-sm": ["Lexend"],
+              "body-lg": ["Inter"],
+              "label-sm": ["Inter"],
+              "body-sm": ["Inter"],
+              "headline-md": ["Lexend"],
+              "label-lg": ["Inter"],
+              "body-md": ["Inter"]
+            },
+            "fontSize": {
+              "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+              "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+              "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+              "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+              "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+              "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+              "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+              "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+              "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col selection:bg-primary selection:text-on-primary">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[260px] z-40 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/20 dark:border-outline-variant/20 flex flex-col justify-between">
+<div class="p-6 flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary font-bold text-headline-sm">
+<span class="material-symbols-outlined">fitness_center</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-semibold text-on-surface dark:text-on-surface">IronFit Gym</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Downtown Location</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 mt-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Members</span>
+</a>
+<!-- Active Item: Attendance mapping -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-primary font-bold border-l-4 border-primary bg-surface-container dark:bg-surface-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+<span>Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">card_membership</span>
+<span>Plans</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Payments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span>Staff</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<div class="p-4 border-t border-outline-variant/20 flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a gym administrator with a friendly expression, wearing a dark athletic polo shirt against a neutral dark grey studio background with soft cinematic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfzIZx7_-HqFU-B3IbattVJa_9hyACXnBEWh_G8Wgw99q_n-lWZtAW8yS3iSmw9GyjWduCGezp2y17-1hdMi6iUgP09CS3-Nq8T7PGfrhse4Hy7PqQ2TLwTCn8yVI1RIkKZA-GrywYUpD94gLjeszUL_MXbC9A6X3x9JMFAm0bg8QM4CL4UWvmm7cz5RkWd3kn1VyfN2jl0Z6H2seC-b_7hSxSh8ZI0G6Rxc1BqzI"/>
+<div class="overflow-hidden">
+<p class="font-label-lg text-on-surface truncate">Marcus Vance</p>
+<p class="font-label-md text-on-surface-variant truncate">Front Desk Lead</p>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="pl-[260px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 bg-surface dark:bg-surface border-b border-outline-variant/20 dark:border-outline-variant/20 flex justify-between items-center px-8 z-30">
+<div class="flex items-center gap-4 w-1/3">
+<span class="text-headline-sm font-headline-sm text-primary dark:text-primary">IronFit SaaS</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary transition-colors duration-200 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-6 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-on-surface">Terminal #04 Active</span>
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-8 max-w-[1600px] w-full mx-auto flex flex-col gap-8">
+<!-- 1. Page Header -->
+<div class="flex flex-col gap-1">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Front-Desk Check-In</h1>
+<p class="font-body-lg text-on-surface-variant">Rapid member arrival logging and status verification</p>
+</div>
+<!-- 2. Prominent Instant Search Bar & Barcode Shortcut -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-on-surface font-semibold flex items-center gap-2" for="member-search">
+<span class="material-symbols-outlined text-primary">qr_code_scanner</span>
+                        Instant Member Lookup
+                    </label>
+<span class="font-label-md text-primary bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20">Scanner Ready</span>
+</div>
+<div class="relative flex items-center">
+<span class="absolute left-4 material-symbols-outlined text-outline">search</span>
+<input class="w-full bg-surface border border-outline-variant rounded-xl pl-12 pr-32 py-4 text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-lg transition-all" id="member-search" placeholder="Scan barcode, enter phone, or search member name..." type="text"/>
+<div class="absolute right-3 flex items-center gap-2">
+<kbd class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 text-label-sm font-label-sm text-on-surface-variant bg-surface-container rounded border border-outline-variant/30">⌘K</kbd>
+<button class="bg-primary text-on-primary font-label-lg px-4 py-2 rounded-lg hover:opacity-90 transition-opacity flex items-center gap-1 font-semibold">
+<span>Scan</span>
+<span class="material-symbols-outlined text-sm">bolt</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dashboard Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- 3. Active Check-In Queue / Recent Attendance Panel (Spans 2 cols) -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-xl border border-outline-variant/20 flex flex-col overflow-hidden">
+<div class="p-6 border-b border-outline-variant/20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">history</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Today's Check-In Queue</h2>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-md text-on-surface-variant">Total: <strong class="text-on-surface">342 arrivals</strong></span>
+<button class="text-primary hover:underline font-label-md">Export Log</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/20 bg-surface-container/50 font-label-md text-on-surface-variant">
+<th class="py-3 px-6">Member</th>
+<th class="py-3 px-6">Timestamp</th>
+<th class="py-3 px-6">Access Point</th>
+<th class="py-3 px-6">Status</th>
+<th class="py-3 px-6">Staff Log</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 font-body-md text-on-surface">
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-4 px-6 flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Close-up portrait of a fit woman with blonde hair tied back, wearing a black athletic tank top, smiling slightly in a modern gym setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAinY16eO135DBUJm004TO8TApd4as6RoLp0haiDku4MIuvYfjeWxom-uWEpv8KuqffmJPV921KgdSBbojPmBntOL3npNUTPu-cBpjm1Qj3EIKVUycC8Etgi0T9-SIejPG-zki9xCtkvuqo2tdNbAUmsN57Kz8AFUdeKO8e94whrgd6OoZOBRWCaSVMPevkG6e8UtHAEYRE4nsoMa86triTGqtIFe7UVl_ATSvl8cA"/>
+<div>
+<p class="font-medium text-on-surface">Sarah Jenkins</p>
+<p class="font-label-sm text-on-surface-variant">#IF-89021</p>
+</div>
+</td>
+<td class="py-4 px-6 font-mono text-body-sm">10:42 AM</td>
+<td class="py-4 px-6">Turnstile A1</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-md bg-primary/10 text-primary border border-primary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                            Active
+                                        </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant text-body-sm">Front Desk Marcus</td>
+</tr>
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-4 px-6 flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Portrait of a muscular man with a short beard wearing a grey hoodie, standing in a brightly lit fitness facility with weights in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC22LNfrJVJEVQd35FUGFVNFjGLKFIXtO3hiij0c7J5rGaCyBv8bDCxv8isyv4XAylF1jU56P7EB6OG2qdKZYJZaRDermDGxJjp5wdBYg8coAfSxaIxl1CEezuEWT0UDbCwTrTCdsAC1RVBNgzSuuZ_gm4dF94FOPvbBrHEWvqkpW3KsmEIoLwhel0Eby6wRVO9B60IpsMHNan1GTSQrDaM9l_X4CiNLU-_uoAYjtI"/>
+<div>
+<p class="font-medium text-on-surface">David Miller</p>
+<p class="font-label-sm text-on-surface-variant">#IF-44102</p>
+</div>
+</td>
+<td class="py-4 px-6 font-mono text-body-sm">10:39 AM</td>
+<td class="py-4 px-6">Turnstile A2</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-md bg-primary/10 text-primary border border-primary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                            Active
+                                        </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant text-body-sm">Auto-Scanned</td>
+</tr>
+<tr class="hover:bg-surface-container/40 transition-colors bg-error/5">
+<td class="py-4 px-6 flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Portrait of an athletic man wearing a blue athletic shirt looking towards the camera inside a well-equipped gym training area." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2gO850kWNcyFTzYpuffe4zX2PXCGVWzF4VfKAYoHy-D0gKCRybFJJg1EjAQ2dMCsEGa8WCAJHzk06IDr2RO62bXpdtrdZexH3ziKsxSWeR9QhGW16rMJvdAVPjdGyTccrO7Pbl-2yTCrSh7wGR6zuHVY7aUlAu1-u9Dhj8bCfYTL6o_feTD-elzX7YPj34gwEnmDcYTG26tJehinUG7y3toEVm4b7ogPhzrDBNGc"/>
+<div>
+<p class="font-medium text-on-surface">Elena Rostova</p>
+<p class="font-label-sm text-on-surface-variant">#IF-10923</p>
+</div>
+</td>
+<td class="py-4 px-6 font-mono text-body-sm">10:35 AM</td>
+<td class="py-4 px-6">Main Gate</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-md bg-error/10 text-error border border-error/20">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                            Expired
+                                        </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant text-body-sm">Front Desk Marcus</td>
+</tr>
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-4 px-6 flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Portrait of a young male athlete with a focused expression wearing a dark stringer vest in a heavy lifting zone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX1U4ILfsle2sMCCPx9jc-Qi12a6qAknpVhz6gynV38aM5i6184SBnrPOvQL7cf6DAsmHkaZdm95Fg2MbEVj76MHiNf4nIE3LrgbTxsRJZvIx3wOXmDyYQVfoHYDMRj1sWIoAuYRRHbtHldjvVLTXfjYl_WmtKVSCQzTlmjfMAJGRxwCFpU0APCY9dWg2FqCeE4_4M5pdIZV2teZ0tfOxTMFolV6xxWnjVqgECsWU"/>
+<div>
+<p class="font-medium text-on-surface">Jordan Lee</p>
+<p class="font-label-sm text-on-surface-variant">#IF-77341</p>
+</div>
+</td>
+<td class="py-4 px-6 font-mono text-body-sm">10:31 AM</td>
+<td class="py-4 px-6">Turnstile A1</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-md bg-primary/10 text-primary border border-primary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                            Active
+                                        </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant text-body-sm">Auto-Scanned</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- 4. Quick Action Panel / Member Selected State -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/20 p-6 flex flex-col justify-between">
+<div class="flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Selected Member</h2>
+<span class="text-label-sm font-label-sm text-outline">ID: #IF-89021</span>
+</div>
+<!-- Member Card Profile Info -->
+<div class="flex flex-col items-center text-center gap-3 pb-6 border-b border-outline-variant/20">
+<div class="relative">
+<img class="w-20 h-20 rounded-full object-cover border-2 border-primary" data-alt="Close-up portrait of a fit woman with blonde hair tied back, wearing a black athletic tank top, smiling slightly in a modern gym setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCr3j0-S8XceBYS1RSFFrnAHz8EDAHjCMSrk48OLzQCXg4YnWuT0IGx625TPzYCKS1V3Ux-QnU09K1aOksToGMdh6OVNjkKrnewQrQavYlKeCy1f99bcZTlXcTVkipWIY8l3S-dhETXdGKCQHpTuqxhXrxtiyyj1vhfyS-UE30-lVpw2Mbf2pAqfeHMfyvcDHZX08oEvY7bNWxeV47_1GTBEx81Eafdzc83gQSQRUM"/>
+<span class="absolute bottom-0 right-0 w-5 h-5 bg-primary text-on-primary rounded-full flex items-center justify-center text-xs font-bold">✓</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Sarah Jenkins</h3>
+<p class="font-body-sm text-on-surface-variant">All-Access Premium Plan</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-md bg-primary/10 text-primary border border-primary/20 font-semibold mt-1">
+                                Plan Status: Active
+                            </span>
+</div>
+<div class="flex flex-col gap-3 font-body-sm">
+<div class="flex justify-between py-1 border-b border-outline-variant/10">
+<span class="text-on-surface-variant">Last Visit:</span>
+<span class="text-on-surface font-medium">Yesterday, 5:15 PM</span>
+</div>
+<div class="flex justify-between py-1 border-b border-outline-variant/10">
+<span class="text-on-surface-variant">Monthly Visits:</span>
+<span class="text-on-surface font-medium">14 check-ins</span>
+</div>
+<div class="flex justify-between py-1">
+<span class="text-on-surface-variant">Locker Assignment:</span>
+<span class="text-on-surface font-medium">#B-104 (Active)</span>
+</div>
+</div>
+</div>
+<!-- Large Prominent Record Visit Button -->
+<div class="mt-8 flex flex-col gap-3">
+<button class="w-full bg-primary text-on-primary font-label-lg py-4 rounded-xl font-bold hover:opacity-90 active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">check_circle</span>
+                            Record Visit
+                        </button>
+<p class="text-center font-label-sm text-on-surface-variant">Logging to Terminal #04 • Front Desk Marcus</p>
+</div>
+</div>
+</div>
+<!-- 5. Attendance Override / Correction Log -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/20 p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error">admin_panel_settings</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Attendance Override &amp; Correction Log</h2>
+<p class="font-body-sm text-on-surface-variant">Mandatory reason logging for manual attendance overrides per PRD specifications</p>
+</div>
+</div>
+<button class="bg-surface-container text-on-surface font-label-md px-3 py-2 rounded-lg border border-outline-variant hover:bg-surface-container-high transition-colors">
+                        New Override Request
+                    </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+<div class="bg-surface p-4 rounded-lg border border-outline-variant/20 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-on-surface font-semibold">Manual Entry #OV-409</span>
+<span class="text-label-sm text-error bg-error/10 px-2 py-0.5 rounded">Expired Pass Override</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Member: Elena Rostova (#IF-10923)</p>
+<p class="font-body-sm text-on-surface"><strong class="text-on-surface-variant">Reason:</strong> Payment processing delay confirmed with billing manager; renewal receipt verified.</p>
+<div class="flex justify-between items-center mt-2 pt-2 border-t border-outline-variant/10 text-label-sm text-on-surface-variant">
+<span>Authorizer: Marcus Vance</span>
+<span>10:36 AM</span>
+</div>
+</div>
+<div class="bg-surface p-4 rounded-lg border border-outline-variant/20 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-on-surface font-semibold">Manual Entry #OV-408</span>
+<span class="text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded">Lost Barcode Token</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Member: Kevin Durant (#IF-33912)</p>
+<p class="font-body-sm text-on-surface"><strong class="text-on-surface-variant">Reason:</strong> Phone battery dead. Verified identity via government photo ID match.</p>
+<div class="flex justify-between items-center mt-2 pt-2 border-t border-outline-variant/10 text-label-sm text-on-surface-variant">
+<span>Authorizer: Sarah Jenkins (Mgr)</span>
+<span>09:15 AM</span>
+</div>
+</div>
+<div class="bg-surface p-4 rounded-lg border border-outline-variant/20 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-on-surface font-semibold">Manual Entry #OV-407</span>
+<span class="text-label-sm text-tertiary bg-tertiary/10 px-2 py-0.5 rounded">Turnstile Malfunction</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Member: Group Class Access (x12)</p>
+<p class="font-body-sm text-on-surface"><strong class="text-on-surface-variant">Reason:</strong> Gate A1 optical scanner offline; manual batch entry processed for HIIT morning class.</p>
+<div class="flex justify-between items-center mt-2 pt-2 border-t border-outline-variant/10 text-label-sm text-on-surface-variant">
+<span>Authorizer: Marcus Vance</span>
+<span>08:02 AM</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

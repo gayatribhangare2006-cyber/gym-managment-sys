@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IronFit SaaS - Payments &amp; Billing Reconciliation</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Lexend:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "on-secondary": "#283044",
+              "on-tertiary": "#00354a",
+              "on-tertiary-fixed-variant": "#004c69",
+              "primary": "#4edea3",
+              "tertiary": "#7bd0ff",
+              "error-container": "#93000a",
+              "primary-fixed": "#6ffbbe",
+              "secondary-fixed": "#dae2fd",
+              "secondary-container": "#3f465c",
+              "surface": "#12131a",
+              "surface-dim": "#12131a",
+              "on-background": "#e3e1ec",
+              "tertiary-container": "#19aee8",
+              "background": "#12131a",
+              "surface-container-low": "#1a1b22",
+              "secondary": "#bec6e0",
+              "secondary-fixed-dim": "#bec6e0",
+              "on-secondary-fixed-variant": "#3f465c",
+              "surface-tint": "#4edea3",
+              "on-error": "#690005",
+              "surface-container-high": "#292931",
+              "inverse-surface": "#e3e1ec",
+              "surface-container-highest": "#33343c",
+              "on-surface": "#e3e1ec",
+              "tertiary-fixed-dim": "#7bd0ff",
+              "on-primary-container": "#00422b",
+              "primary-container": "#10b981",
+              "inverse-on-surface": "#2f3038",
+              "on-secondary-fixed": "#131b2e",
+              "outline-variant": "#3c4a42",
+              "inverse-primary": "#006c49",
+              "on-surface-variant": "#bbcabf",
+              "surface-variant": "#33343c",
+              "surface-container": "#1e1f26",
+              "surface-container-lowest": "#0d0e15",
+              "on-error-container": "#ffdad6",
+              "on-tertiary-fixed": "#001e2c",
+              "outline": "#86948a",
+              "on-secondary-container": "#adb4ce",
+              "primary-fixed-dim": "#4edea3",
+              "on-primary": "#003824",
+              "tertiary-fixed": "#c4e7ff",
+              "on-primary-fixed-variant": "#005236",
+              "surface-bright": "#383941",
+              "error": "#ffb4ab",
+              "on-tertiary-container": "#003e55",
+              "on-primary-fixed": "#002113"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.125rem",
+              "lg": "0.25rem",
+              "xl": "0.5rem",
+              "full": "0.75rem"
+            },
+            "spacing": {
+              "margin": "32px",
+              "space-xl": "32px",
+              "space-lg": "24px",
+              "space-sm": "8px",
+              "space-md": "16px",
+              "space-xs": "4px",
+              "gutter": "24px"
+            },
+            "fontFamily": {
+              "headline-lg": ["Lexend"],
+              "body-md": ["Inter"],
+              "headline-sm": ["Lexend"],
+              "body-lg": ["Inter"],
+              "body-sm": ["Inter"],
+              "label-sm": ["Inter"],
+              "label-md": ["Inter"],
+              "headline-md": ["Lexend"],
+              "label-lg": ["Inter"]
+            },
+            "fontSize": {
+              "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+              "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+              "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+              "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+              "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+              "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+              "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+              "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+              "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex selection:bg-primary selection:text-on-primary">
+<!-- SideNavBar (Fixed Left) -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/20 dark:border-outline-variant/20 flex flex-col justify-between z-40 transition-all duration-200">
+<div>
+<!-- Header Brand -->
+<div class="p-6 flex items-center space-x-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary font-headline-sm font-bold shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-2xl">fitness_center</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-semibold text-on-surface dark:text-on-surface">IronFit Gym</h1>
+<p class="text-label-md text-on-surface-variant">Downtown Location</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md">Members</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">card_membership</span>
+<span class="font-label-md">Plans</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">how_to_reg</span>
+<span class="font-label-md">Attendance</span>
+</a>
+<!-- Active Item: Payments -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-primary font-bold border-l-4 border-primary bg-surface-container dark:bg-surface-container transition-all duration-200 shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md">Payments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-label-md">Staff</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<!-- User Profile Footer inside Sidebar -->
+<div class="p-4 border-t border-outline-variant/10 m-3 rounded-xl bg-surface-container/50 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-9 h-9 rounded-full bg-surface-variant flex items-center justify-center text-on-surface font-semibold overflow-hidden ring-1 ring-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Professional portrait of a gym administrator with a friendly smile, studio lighting, dark mode aesthetic, high-resolution corporate photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAShihKOJzVevXPpFGwya4-xbe2PrtSed4Z1QP8l9dH8GSZlgwFRfmB9p4FCP3tbyZD8EHNW1Z5PIYU3lPjpA31DFZ6Z3AmBcIODxOfG0SCspsLHpYLI0-OnZA7LJU2Y0S0pSn6HCaYX6jKD7BfNHH4wPbd5hcTa8MtMOgnkScnok50p8i4zrx9OXdqk6pQzM6wl6MLMAGqTQV8O9GqkuariC4bnP0gnd3EzyylEe0"/>
+</div>
+<div class="overflow-hidden">
+<p class="text-label-md font-medium text-on-surface truncate">Marcus Vance</p>
+<p class="text-label-sm text-on-surface-variant truncate">Lead Manager</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="flex-1 ml-[260px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 bg-surface dark:bg-surface border-b border-outline-variant/20 dark:border-outline-variant/20 flex justify-between items-center px-8 z-30 backdrop-blur-md bg-opacity-9ork">
+<!-- Search Bar on Left -->
+<div class="flex items-center w-96 relative">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container border border-outline-variant/30 rounded-xl pl-10 pr-4 py-2 text-body-md text-on-surface focus:outline-none focus:border-primary transition-all" placeholder="Search members, receipt IDs, transactions..." type="text"/>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center space-x-4">
+<button class="w-10 h-10 rounded-xl bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-6 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center space-x-3">
+<span class="text-label-md font-semibold text-on-surface">IronFit SaaS v4.2</span>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="flex-1 p-8 space-y-8 max-w-[1600px] w-full mx-auto">
+<!-- Page Header & Action -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-background">Payment Records &amp; Reconciliation</h2>
+<p class="text-body-md text-on-surface-variant mt-1">Audit incoming dues, review manually uploaded receipts, and reconcile revenue streams.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-on-primary font-label-lg px-5 py-3 rounded-xl shadow-lg shadow-primary/20 transition-all duration-200 font-semibold cursor-pointer" onclick="openManualPaymentModal()">
+<span class="material-symbols-outlined">add_card</span>
+<span>Record Manual Payment</span>
+</button>
+</div>
+<!-- Metric Summary Cards (Bento style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-6 relative overflow-hidden group hover:border-primary/50 transition-all">
+<div class="flex items-center justify-between">
+<span class="text-label-md text-on-surface-variant font-medium uppercase tracking-wider">Total Collections (MTD)</span>
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+</div>
+<div class="mt-4 flex items-baseline space-x-2">
+<span class="text-headline-lg text-on-surface font-bold">$48,250.00</span>
+<span class="text-label-sm text-primary font-semibold bg-primary/10 px-2 py-0.5 rounded">+12.4% vs last mo</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-2">Aggregated across POS, Bank Transfer &amp; Cash</p>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-6 relative overflow-hidden group hover:border-amber-500/50 transition-all">
+<div class="flex items-center justify-between">
+<span class="text-label-md text-on-surface-variant font-medium uppercase tracking-wider">Unverified Manual Receipts</span>
+<div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+</div>
+<div class="mt-4 flex items-baseline space-x-2">
+<span class="text-headline-lg text-on-surface font-bold">14</span>
+<span class="text-label-sm text-amber-400 font-semibold bg-amber-500/10 px-2 py-0.5 rounded">Action Required</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-2">Requires admin verification &amp; bank cross-check</p>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-6 relative overflow-hidden group hover:border-red-500/50 transition-all">
+<div class="flex items-center justify-between">
+<span class="text-label-md text-on-surface-variant font-medium uppercase tracking-wider">Pending Dues</span>
+<div class="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+</div>
+<div class="mt-4 flex items-baseline space-x-2">
+<span class="text-headline-lg text-on-surface font-bold">$3,840.00</span>
+<span class="text-label-sm text-red-400 font-semibold bg-red-500/10 px-2 py-0.5 rounded">28 overdue accounts</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-2">Automated reminders scheduled for tomorrow</p>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-red-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+<!-- Filters & Controls Bar -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+<!-- Status Filter -->
+<div class="relative">
+<select class="bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary pr-10 appearance-none">
+<option>All Statuses</option>
+<option>Paid</option>
+<option>Partially Paid</option>
+<option>Unverified</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant pointer-events-none text-lg">expand_more</span>
+</div>
+<!-- Payment Method Filter -->
+<div class="relative">
+<select class="bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary pr-10 appearance-none">
+<option>All Methods</option>
+<option>Cash</option>
+<option>Bank Transfer</option>
+<option>POS Terminal</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant pointer-events-none text-lg">expand_more</span>
+</div>
+<!-- Date Range Picker mock -->
+<div class="flex items-center space-x-2 bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2 text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">calendar_today</span>
+<span class="text-body-md">Oct 01, 2023 - Oct 24, 2023</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">arrow_drop_down</span>
+</div>
+</div>
+<div class="flex items-center space-x-3 w-full md:w-auto justify-end">
+<button class="inline-flex items-center gap-2 bg-surface-container hover:bg-surface-container-high text-on-surface px-4 py-2.5 rounded-xl border border-outline-variant/30 font-label-md transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Export CSV</span>
+</button>
+<button class="inline-flex items-center gap-2 bg-surface-container hover:bg-surface-container-high text-on-surface px-4 py-2.5 rounded-xl border border-outline-variant/30 font-label-md transition-colors">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+<span>Advanced</span>
+</button>
+</div>
+</div>
+<!-- Data Table Section -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/20 bg-surface-container/50 text-on-surface-variant text-label-sm uppercase tracking-wider">
+<th class="py-4 px-6 font-semibold">Member Name</th>
+<th class="py-4 px-6 font-semibold text-right">Amount</th>
+<th class="py-4 px-6 font-semibold">Date</th>
+<th class="py-4 px-6 font-semibold">Payment Method</th>
+<th class="py-4 px-6 font-semibold">Status</th>
+<th class="py-4 px-6 font-semibold text-center">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 text-body-md text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center font-bold text-xs text-primary">JD</div>
+<div>
+<p class="font-medium text-on-surface">Jessica Danvers</p>
+<p class="text-body-sm text-on-surface-variant">ID: #MEM-9402</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-right font-mono font-semibold text-on-surface">$150.00</td>
+<td class="py-4 px-6 text-on-surface-variant">Oct 24, 2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-base text-primary">account_balance</span>
+<span>Bank Transfer</span>
+</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                                        Unverified
+                                    </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center justify-center space-x-2">
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View Receipt">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-red-400 transition-colors" title="Correct / Void">
+<span class="material-symbols-outlined text-lg">edit_note</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Export Receipt">
+<span class="material-symbols-outlined text-lg">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center font-bold text-xs text-primary">RK</div>
+<div>
+<p class="font-medium text-on-surface">Robert Kincaid</p>
+<p class="text-body-sm text-on-surface-variant">ID: #MEM-8120</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-right font-mono font-semibold text-on-surface">$220.00</td>
+<td class="py-4 px-6 text-on-surface-variant">Oct 23, 2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-base text-primary">point_of_sale</span>
+<span>POS Terminal</span>
+</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-primary/10 text-primary border border-primary/20">
+                                        Paid
+                                    </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center justify-center space-x-2">
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View Receipt">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-red-400 transition-colors" title="Correct / Void">
+<span class="material-symbols-outlined text-lg">edit_note</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Export Receipt">
+<span class="material-symbols-outlined text-lg">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center font-bold text-xs text-primary">AM</div>
+<div>
+<p class="font-medium text-on-surface">Amanda Morales</p>
+<p class="text-body-sm text-on-surface-variant">ID: #MEM-1092</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-right font-mono font-semibold text-on-surface">$75.00</td>
+<td class="py-4 px-6 text-on-surface-variant">Oct 23, 2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-base text-primary">payments</span>
+<span>Cash</span>
+</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                                        Partially Paid
+                                    </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center justify-center space-x-2">
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View Receipt">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-red-400 transition-colors" title="Correct / Void">
+<span class="material-symbols-outlined text-lg">edit_note</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Export Receipt">
+<span class="material-symbols-outlined text-lg">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center font-bold text-xs text-primary">KL</div>
+<div>
+<p class="font-medium text-on-surface">Kevin Langley</p>
+<p class="text-body-sm text-on-surface-variant">ID: #MEM-5531</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-right font-mono font-semibold text-on-surface">$190.00</td>
+<td class="py-4 px-6 text-on-surface-variant">Oct 22, 2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-base text-primary">account_balance</span>
+<span>Bank Transfer</span>
+</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                                        Unverified
+                                    </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center justify-center space-x-2">
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View Receipt">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-red-400 transition-colors" title="Correct / Void">
+<span class="material-symbols-outlined text-lg">edit_note</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Export Receipt">
+<span class="material-symbols-outlined text-lg">print</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination Footer -->
+<div class="p-4 border-t border-outline-variant/20 flex items-center justify-between bg-surface-container/20">
+<p class="text-body-sm text-on-surface-variant">Showing <span class="font-semibold text-on-surface">1-4</span> of <span class="font-semibold text-on-surface">148</span> transactions</p>
+<div class="flex items-center space-x-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-semibold">1</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface">2</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface">3</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface">Next</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Record Manual Payment Modal (PRD Section 9.6) -->
+<div class="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center hidden" id="manualPaymentModal">
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-2xl w-full max-w-lg p-6 shadow-2xl relative">
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/20">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Record Manual Payment</h3>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="closeManualPaymentModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="space-y-4 mt-4">
+<div>
+<label class="block text-label-md text-on-surface-variant mb-1">Select Member</label>
+<div class="relative">
+<input class="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary" placeholder="Search by name, phone or ID..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant text-lg">person_search</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md text-on-surface-variant mb-1">Amount ($)</label>
+<input class="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary font-mono" placeholder="0.00" type="number"/>
+</div>
+<div>
+<label class="block text-label-md text-on-surface-variant mb-1">Payment Method</label>
+<select class="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary">
+<option>Cash</option>
+<option>Bank Transfer</option>
+<option>POS Terminal</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-label-md text-on-surface-variant mb-1">Reference / Receipt ID</label>
+<input class="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary" placeholder="e.g., TRF-994821 or Cash receipt #12" type="text"/>
+</div>
+<div>
+<label class="block text-label-md text-on-surface-variant mb-1">Upload Receipt Image (Optional)</label>
+<div class="border-2 border-dashed border-outline-variant/40 rounded-xl p-6 text-center hover:border-primary transition-colors cursor-pointer bg-surface-container/50">
+<span class="material-symbols-outlined text-3xl text-primary mb-2">cloud_upload</span>
+<p class="text-body-md text-on-surface font-medium">Click to upload or drag &amp; drop</p>
+<p class="text-body-sm text-on-surface-variant mt-1">PNG, JPG or PDF up to 10MB</p>
+</div>
+</div>
+<div>
+<label class="block text-label-md text-on-surface-variant mb-1">Notes / Reconciliation Remarks</label>
+<textarea class="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary resize-none" placeholder="Add specific details for auditing..." rows="2"></textarea>
+</div>
+<div class="flex items-center justify-end space-x-3 pt-4 border-t border-outline-variant/20">
+<button class="px-5 py-2.5 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md transition-colors" onclick="closeManualPaymentModal()" type="button">Cancel</button>
+<button class="px-5 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-primary/90 font-label-md font-semibold transition-colors shadow-lg shadow-primary/20" onclick="closeManualPaymentModal()" type="button">Save &amp; Verify</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Script to toggle manual payment modal -->
+<script>
+        function openManualPaymentModal() {
+            document.getElementById('manualPaymentModal').classList.remove('hidden');
+        }
+        function closeManualPaymentModal() {
+            document.getElementById('manualPaymentModal').classList.add('hidden');
+        }
+    </script>
+</body></html>

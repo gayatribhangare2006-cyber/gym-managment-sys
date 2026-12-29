@@ -1,0 +1,518 @@
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IronFit SaaS - Staff &amp; Role Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Lexend:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#283044",
+            "on-tertiary": "#00354a",
+            "on-tertiary-fixed-variant": "#004c69",
+            "primary": "#4edea3",
+            "tertiary": "#7bd0ff",
+            "error-container": "#93000a",
+            "primary-fixed": "#6ffbbe",
+            "secondary-fixed": "#dae2fd",
+            "secondary-container": "#3f465c",
+            "surface": "#12131a",
+            "surface-dim": "#12131a",
+            "on-background": "#e3e1ec",
+            "tertiary-container": "#19aee8",
+            "background": "#12131a",
+            "surface-container-low": "#1a1b22",
+            "secondary": "#bec6e0",
+            "secondary-fixed-dim": "#bec6e0",
+            "on-secondary-fixed-variant": "#3f465c",
+            "surface-tint": "#4edea3",
+            "on-error": "#690005",
+            "surface-container-high": "#292931",
+            "inverse-surface": "#e3e1ec",
+            "surface-container-highest": "#33343c",
+            "on-surface": "#e3e1ec",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "on-primary-container": "#00422b",
+            "primary-container": "#10b981",
+            "inverse-on-surface": "#2f3038",
+            "on-secondary-fixed": "#131b2e",
+            "outline-variant": "#3c4a42",
+            "inverse-primary": "#006c49",
+            "on-surface-variant": "#bbcabf",
+            "surface-variant": "#33343c",
+            "surface-container": "#1e1f26",
+            "surface-container-lowest": "#0d0e15",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#001e2c",
+            "outline": "#86948a",
+            "on-secondary-container": "#adb4ce",
+            "primary-fixed-dim": "#4edea3",
+            "on-primary": "#003824",
+            "tertiary-fixed": "#c4e7ff",
+            "on-primary-fixed-variant": "#005236",
+            "surface-bright": "#383941",
+            "error": "#ffb4ab",
+            "on-tertiary-container": "#003e55",
+            "on-primary-fixed": "#002113"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "32px",
+            "space-xl": "32px",
+            "space-lg": "24px",
+            "space-sm": "8px",
+            "space-md": "16px",
+            "space-xs": "4px",
+            "gutter": "24px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Lexend"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Lexend"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Lexend"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[260px] z-40 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/20 dark:border-outline-variant/20 flex flex-col justify-between transition-all duration-200">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container font-headline-sm font-bold shadow-sm">
+          IF
+        </div>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-semibold text-on-surface dark:text-on-surface">IronFit Gym</h1>
+<p class="text-label-md text-on-surface-variant">Downtown Location</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Members</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">card_membership</span>
+<span class="font-label-md text-label-md">Plans</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">how_to_reg</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary font-bold border-l-4 border-primary bg-surface-container dark:bg-surface-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">badge</span>
+<span class="font-label-md text-label-md">Staff</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<div class="p-6 border-t border-outline-variant/20">
+<div class="flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="A professional headshot of a gym admin with a friendly confident expression wearing dark athletic gear against a neutral dark studio background with soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf9gs-9LBSObUouKc1OwJ7CMDVEywTrN0P6OSSIA8QkhzrteRghpBSzOJONksW7251xxocFuwRESI1kyhnU26LmKTX2P9u4xalt_VjAwWMPLM40jJYBgtaZ57ZKeMxJKxA-K6zglthDGU8jv0gMUBFgpCNFX_5MDByYhSD8mTS8XN28aRCPpRrDHRTQ4kcnoOQhMJN5bIpIsA2k1EYqWRxbRNLNU5jld2X_ebJLlY"/>
+<div class="overflow-hidden">
+<p class="font-label-md text-on-surface truncate">Alex Rivera</p>
+<p class="text-label-sm text-on-surface-variant truncate">admin@ironfit.com</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="pl-[260px] flex flex-col flex-1 min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 bg-surface dark:bg-surface border-b border-outline-variant/20 dark:border-outline-variant/20 flex justify-between items-center px-8 z-30">
+<div class="flex items-center gap-4 flex-1 max-w-md">
+<div class="relative w-full">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="w-full bg-surface-container border border-outline-variant/40 rounded-lg pl-9 pr-4 py-1.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary" placeholder="Search staff, roles, permissions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-6 w-px bg-outline-variant/30"></div>
+<div class="flex items-center gap-3">
+<span class="font-label-md text-on-surface">IronFit SaaS</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-8 max-w-[1400px] w-full mx-auto space-y-8">
+<!-- Page Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">Staff &amp; Role Permissions</h1>
+<p class="text-body-md text-on-surface-variant">Manage gym operators, trainer access tiers, and security credentials.</p>
+</div>
+<button class="inline-flex items-center gap-2 bg-primary text-on-primary px-4 py-2.5 rounded-lg font-label-md hover:bg-primary/90 transition-all shadow-sm">
+<span class="material-symbols-outlined text-sm">person_add</span>
+<span>Invite Staff Member</span>
+</button>
+</div>
+<!-- Quick Metrics Cards -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-5">
+<div class="flex items-center justify-between mb-3">
+<span class="text-on-surface-variant font-label-md">Total Active Staff</span>
+<span class="p-2 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">group</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-on-surface">12</span>
+<span class="text-label-sm text-primary">+2 this month</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-5">
+<div class="flex items-center justify-between mb-3">
+<span class="text-on-surface-variant font-label-md">Pending Invites</span>
+<span class="p-2 rounded-lg bg-tertiary/10 text-tertiary">
+<span class="material-symbols-outlined">schedule</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-on-surface">3</span>
+<span class="text-label-sm text-on-surface-variant">Awaiting action</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-5">
+<div class="flex items-center justify-between mb-3">
+<span class="text-on-surface-variant font-label-md">Custom Roles</span>
+<span class="p-2 rounded-lg bg-secondary-container text-secondary">
+<span class="material-symbols-outlined">shield_person</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-on-surface">4</span>
+<span class="text-label-sm text-on-surface-variant">Active tier levels</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-5">
+<div class="flex items-center justify-between mb-3">
+<span class="text-on-surface-variant font-label-md">Security Audit</span>
+<span class="p-2 rounded-lg bg-primary-container/20 text-primary">
+<span class="material-symbols-outlined">verified_user</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-on-surface">100%</span>
+<span class="text-label-sm text-primary">Compliant</span>
+</div>
+</div>
+</div>
+<!-- Staff Data Table Container -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl overflow-hidden shadow-sm">
+<!-- Table Toolbar -->
+<div class="p-4 border-b border-outline-variant/20 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="flex items-center bg-surface-container border border-outline-variant/40 rounded-lg px-3 py-1.5">
+<span class="material-symbols-outlined text-sm text-on-surface-variant mr-2">filter_list</span>
+<select class="bg-transparent text-on-surface text-body-md border-none focus:ring-0 p-0 pr-6">
+<option class="bg-surface-container">All Roles</option>
+<option class="bg-surface-container">Owner</option>
+<option class="bg-surface-container">Front-Desk Staff</option>
+<option class="bg-surface-container">Coach/Trainer</option>
+<option class="bg-surface-container">Billing Staff</option>
+</select>
+</div>
+<div class="flex items-center bg-surface-container border border-outline-variant/40 rounded-lg px-3 py-1.5">
+<span class="material-symbols-outlined text-sm text-on-surface-variant mr-2">radio_button_checked</span>
+<select class="bg-transparent text-on-surface text-body-md border-none focus:ring-0 p-0 pr-6">
+<option class="bg-surface-container">All Statuses</option>
+<option class="bg-surface-container">Active</option>
+<option class="bg-surface-container">Pending Invitation</option>
+<option class="bg-surface-container">Revoked</option>
+</select>
+</div>
+</div>
+<div class="text-body-sm text-on-surface-variant">
+            Showing <span class="text-on-surface font-medium">1-6</span> of <span class="text-on-surface font-medium">15</span> staff members
+          </div>
+</div>
+<!-- Table Element -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/20 bg-surface-container/50 text-label-md text-on-surface-variant">
+<th class="py-3.5 px-6 font-medium">Name</th>
+<th class="py-3.5 px-6 font-medium">Email</th>
+<th class="py-3.5 px-6 font-medium">Role</th>
+<th class="py-3.5 px-6 font-medium">Status</th>
+<th class="py-3.5 px-6 font-medium text-right">Last Active</th>
+<th class="py-3.5 px-6 font-medium text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 text-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A portrait photograph of a fit male gym owner with a short beard wearing a dark fitted t-shirt inside a modern gym facility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLTHNydEf1whUGJ5P7qXBA5--kXhKVXCnL-LTcXzmeaMrksjC6nMdrgt6-_KSGwXEadUk3XWuLZOLRqnItHtjbtj6hvK9sLDUz-3WPxoaV7MqTIee0TRNeoOq24pQfKze7mwVuwRS3YaSRHTP90UOhCbEYAGk3OW3Td6IhLVjfpTCesgbomsh0jnYhO-MKF_D-kvQEvO2EGUFAC7ewzf8qdmW7fQ6A6ZasUe7tMbE"/>
+<span class="font-medium text-on-surface">Marcus Vance</span>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">marcus@ironfit.com</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm bg-primary/10 text-primary">Owner</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm bg-primary-container/20 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Active
+                  </span>
+</td>
+<td class="py-4 px-6 text-right text-on-surface-variant font-mono text-body-sm">2 mins ago</td>
+<td class="py-4 px-6 text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" title="Change Role">
+<span class="material-symbols-outlined text-sm">manage_accounts</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-error transition-colors" title="Revoke Access">
+<span class="material-symbols-outlined text-sm">block</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-tertiary opacity-40 cursor-not-allowed" disabled="" title="Resend Invite">
+<span class="material-symbols-outlined text-sm">mail</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A smiling female fitness coach with a ponytail wearing an athletic emerald top in a bright well-equipped weight training gym." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdc9Mr44loFTubAmzAh9uEGiAMp4X4z42GC910zdU3_giujVVMGwWNh2KUtBn95mafAT3vvTHbeeh9qWD_4FaoqJhKulXhXYJAiJweBtO2_XU9yGMTrvkEv74YzOOylmhYrWXBlQjVF0VGdL7yrOGN0y_02LGXE2BESvMsv-dLPEOCKxH388O9-_FZd0Mg8SvtIVwAi1wdgWsNU_kd5Eso7WWB9BxyOrqmX4VyELA"/>
+<span class="font-medium text-on-surface">Sarah Jenkins</span>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">sarah.j@ironfit.com</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm bg-secondary-container text-secondary">Coach/Trainer</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm bg-primary-container/20 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Active
+                  </span>
+</td>
+<td class="py-4 px-6 text-right text-on-surface-variant font-mono text-body-sm">1 hour ago</td>
+<td class="py-4 px-6 text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" title="Change Role">
+<span class="material-symbols-outlined text-sm">manage_accounts</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-error transition-colors" title="Revoke Access">
+<span class="material-symbols-outlined text-sm">block</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-tertiary opacity-40 cursor-not-allowed" disabled="" title="Resend Invite">
+<span class="material-symbols-outlined text-sm">mail</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A portrait of a male front-desk desk clerk wearing a sleek dark button-down shirt at a modern minimalist gym reception desk." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjMFLoqHui9kc1qhTo7ZO8UUssaPW1Et5tj9y4C3-4SIMPVKeT9CA1pEVnqalE7IjQe8y7dqD2AJEHQVRTL7MFAz91Stu_f34zkzEgcalxyDYHvSLNX55ZwnrSBcDo7IJ5c7DdFrN71dSv9VX-_FSkUJnsLJZ9WSCFC6TtP20j3LOrfEi7RKacF0uKCuFTYZTGFiSArEVsXT8whs3x-WHTro3gcncwdoHaeGvfCow"/>
+<span class="font-medium text-on-surface">David Ross</span>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">david.r@ironfit.com</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm bg-surface-variant text-on-surface-variant">Front-Desk Staff</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm bg-primary-container/20 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Active
+                  </span>
+</td>
+<td class="py-4 px-6 text-right text-on-surface-variant font-mono text-body-sm">3 hours ago</td>
+<td class="py-4 px-6 text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" title="Change Role">
+<span class="material-symbols-outlined text-sm">manage_accounts</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-error transition-colors" title="Revoke Access">
+<span class="material-symbols-outlined text-sm">block</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-tertiary opacity-40 cursor-not-allowed" disabled="" title="Resend Invite">
+<span class="material-symbols-outlined text-sm">mail</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of a female financial billing specialist wearing glasses and a dark tailored blazer." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE8U7RnmzCEelAxrOdrxx-tOifh4mnLnsk1QPEVIz_W5Lelob0BRnZbqsmenDrfWzF2fwOVXkAPIejNtdcwfCcPIjp3vIiP3tAjRKr5RUg3Ro8PCYNcOzi1KHyv8MaUBoHFP7a_48liKsxaXaNtQavAiJY59amdPykneFi0e3kLI6EeoeYGSZQZ59lPYqXg2UdfApJ0KgHnAVmhM7prIlrnrdz6WK7ukGd1eRXUOE"/>
+<span class="font-medium text-on-surface">Elena Rostova</span>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">elena.fin@ironfit.com</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm bg-tertiary/10 text-tertiary">Billing Staff</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm bg-primary-container/20 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Active
+                  </span>
+</td>
+<td class="py-4 px-6 text-right text-on-surface-variant font-mono text-body-sm">Yesterday</td>
+<td class="py-4 px-6 text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" title="Change Role">
+<span class="material-symbols-outlined text-sm">manage_accounts</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-error transition-colors" title="Revoke Access">
+<span class="material-symbols-outlined text-sm">block</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-tertiary opacity-40 cursor-not-allowed" disabled="" title="Resend Invite">
+<span class="material-symbols-outlined text-sm">mail</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 (Pending) -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant font-label-md">
+                      KT
+                    </div>
+<span class="font-medium text-on-surface">Kyle Thorne</span>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">kyle.t@ironfit.com</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm bg-secondary-container text-secondary">Coach/Trainer</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm bg-tertiary/10 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Pending Invitation
+                  </span>
+</td>
+<td class="py-4 px-6 text-right text-on-surface-variant font-mono text-body-sm">Never</td>
+<td class="py-4 px-6 text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" title="Change Role">
+<span class="material-symbols-outlined text-sm">manage_accounts</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-error transition-colors" title="Revoke Access">
+<span class="material-symbols-outlined text-sm">block</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-tertiary transition-colors" title="Resend Invite">
+<span class="material-symbols-outlined text-sm">mail</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 (Revoked) -->
+<tr class="hover:bg-surface-container/40 transition-colors opacity-75">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant font-label-md">
+                      AM
+                    </div>
+<span class="font-medium text-on-surface line-through">Aiden Miller</span>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">aiden.m@ironfit.com</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm bg-surface-variant text-on-surface-variant">Front-Desk Staff</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm bg-error/10 text-error">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                    Revoked
+                  </span>
+</td>
+<td class="py-4 px-6 text-right text-on-surface-variant font-mono text-body-sm">14 days ago</td>
+<td class="py-4 px-6 text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors opacity-50 cursor-not-allowed" disabled="" title="Change Role">
+<span class="material-symbols-outlined text-sm">manage_accounts</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" title="Restore Access">
+<span class="material-symbols-outlined text-sm">undo</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-tertiary opacity-40 cursor-not-allowed" disabled="" title="Resend Invite">
+<span class="material-symbols-outlined text-sm">mail</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Pagination -->
+<div class="p-4 border-t border-outline-variant/20 flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant/40 text-on-surface-variant text-body-sm hover:bg-surface-container disabled:opacity-50" disabled="">
+            Previous
+          </button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-medium text-body-sm flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container text-on-surface-variant text-body-sm flex items-center justify-center">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container text-on-surface-variant text-body-sm flex items-center justify-center">3</button>
+</div>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant/40 text-on-surface text-body-sm hover:bg-surface-container">
+            Next
+          </button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

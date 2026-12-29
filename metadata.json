@@ -1,0 +1,6 @@
+{
+  "name": "IronFit Gym Management",
+  "description": "Multi-tenant gym management system for member directory, front-desk check-in, membership plans, manual payment reconciliation, consent-controlled fitness progress, coach-reviewed workout suggestions, operational reports, and role-based access control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

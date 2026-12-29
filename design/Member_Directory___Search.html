@@ -1,0 +1,490 @@
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<title>IronFit Gym SaaS - Member Directory</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Lexend:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#bbcabf",
+            "on-secondary-container": "#adb4ce",
+            "secondary-fixed": "#dae2fd",
+            "on-tertiary": "#00354a",
+            "secondary-container": "#3f465c",
+            "on-error": "#690005",
+            "tertiary": "#7bd0ff",
+            "tertiary-fixed": "#c4e7ff",
+            "surface-dim": "#12131a",
+            "on-primary-fixed-variant": "#005236",
+            "primary-container": "#10b981",
+            "primary-fixed": "#6ffbbe",
+            "on-background": "#e3e1ec",
+            "surface-container-highest": "#33343c",
+            "primary": "#4edea3",
+            "surface-bright": "#383941",
+            "error": "#ffb4ab",
+            "outline": "#86948a",
+            "inverse-on-surface": "#2f3038",
+            "error-container": "#93000a",
+            "on-error-container": "#ffdad6",
+            "surface": "#12131a",
+            "surface-tint": "#4edea3",
+            "on-tertiary-container": "#003e55",
+            "on-primary-container": "#00422b",
+            "surface-container": "#1e1f26",
+            "on-tertiary-fixed": "#001e2c",
+            "surface-container-high": "#292931",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "surface-variant": "#33343c",
+            "on-surface": "#e3e1ec",
+            "on-primary-fixed": "#002113",
+            "on-primary": "#003824",
+            "on-tertiary-fixed-variant": "#004c69",
+            "inverse-surface": "#e3e1ec",
+            "outline-variant": "#3c4a42",
+            "tertiary-container": "#19aee8",
+            "inverse-primary": "#006c49",
+            "secondary": "#bec6e0",
+            "secondary-fixed-dim": "#bec6e0",
+            "background": "#12131a",
+            "on-secondary-fixed-variant": "#3f465c",
+            "surface-container-low": "#1a1b22",
+            "surface-container-lowest": "#0d0e15",
+            "on-secondary": "#283044",
+            "primary-fixed-dim": "#4edea3",
+            "on-secondary-fixed": "#131b2e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "32px",
+            "gutter": "24px",
+            "space-sm": "8px",
+            "space-md": "16px",
+            "space-lg": "24px",
+            "space-xs": "4px",
+            "margin": "32px"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-lg": ["Lexend"],
+            "headline-sm": ["Lexend"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Lexend"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary selection:text-on-primary">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/20 dark:border-outline-variant/20 flex flex-col justify-between z-40">
+<div>
+<!-- Header -->
+<div class="p-6 flex items-center space-x-3 border-b border-outline-variant/10">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">fitness_center</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-semibold text-on-surface dark:text-on-surface">IronFit Gym</h1>
+<p class="text-label-md text-on-surface-variant">Downtown Location</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="p-space-md space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-xl text-primary font-bold border-l-4 border-primary bg-surface-container dark:bg-surface-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md">Members</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">card_membership</span>
+<span class="font-label-md text-label-md">Plans</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">how_to_reg</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-label-md text-label-md">Staff</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer User Profile Preview -->
+<div class="p-4 border-t border-outline-variant/10 flex items-center space-x-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Professional corporate portrait of a gym administrator wearing a sleek dark blazer with a confident smile, set against a softly blurred modern fitness facility background with professional studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgnCVxCkp9COH_AXtmL0FbIcN1l289V821D7pZqpVVvLzMjOmLR7QBpLxOTdOuMZc95-Z08e-UqxqZbGwrpzIsiQBgJWYjiAoWuy5PtBGhZ1eiX0czR25yvUneCYcrZLhRF3JpjzW7RNG2FPhaJ5A_zjg-gnR6E0sEe2xcbLHIUjnIi_dcpAtJlLOZqXQbIuRj3GfZVRKA_e8iPtPti2aTZ1LjHePOg3c87GS7YuE"/>
+<div class="overflow-hidden">
+<p class="text-body-md font-medium text-on-surface truncate">Alex Mercer</p>
+<p class="text-label-sm text-on-surface-variant truncate">Head Administrator</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-[260px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 bg-surface dark:bg-surface border-b border-outline-variant/20 dark:border-outline-variant/20 flex justify-between items-center px-8 z-30">
+<div class="flex items-center space-x-4 w-1/3">
+<div class="relative w-full max-w-xs">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="w-full bg-surface-container border border-outline-variant/30 rounded-xl pl-9 pr-4 py-1.5 text-body-sm text-on-surface focus:outline-none focus:border-primary transition-colors" placeholder="Quick global search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<button class="w-10 h-10 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-6 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center space-x-3">
+<img class="w-9 h-9 rounded-full object-cover border border-primary/30" data-alt="High-resolution close-up portrait of the gym administrator wearing a modern fitness manager uniform with clean professional lighting and a sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4KITrOrAY99fCs6_0vAeto-R8oN2h-YKnDVF_MOER-F0FGiaMvoiwUbXIGEI-AodJOCzTe6CQ4KMEuiNv5IKgTTUpx4iurLZq7bzw1WlwU1f4ZuZSq72r_Tc3qjMNYhPLpCr2RslzT8ApnQc1tYVa5IMEpd0rqw2_7QDx6fW-vrXTg5JndTs2jyWcMad-PM_Qoxi1TGYx0aZzdiWRM2hOwLg6WhyPEfnrbxMikgg"/>
+<span class="text-label-lg font-medium text-on-surface">IronFit SaaS</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-8 space-y-8 bg-surface-dim">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Member Directory</h2>
+<p class="text-body-md text-on-surface-variant mt-1">Manage active memberships, track subscriptions, and handle user records.</p>
+</div>
+<button class="inline-flex items-center justify-center space-x-2 bg-primary-container text-on-primary-container hover:opacity-90 px-5 py-2.5 rounded-xl font-label-lg transition-all shadow-sm">
+<span class="material-symbols-outlined">person_add</span>
+<span>Add New Member</span>
+</button>
+</div>
+<!-- Search & Filter Bar -->
+<div class="bg-surface-container p-4 rounded-xl border border-outline-variant/20 flex flex-col md:flex-row gap-4 items-center justify-between">
+<div class="relative w-full md:w-96">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-on-surface-variant">
+<span class="material-symbols-outlined">search</span>
+</span>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl pl-10 pr-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary transition-colors" placeholder="Search by name, phone, or member ID..." type="text"/>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto overflow-x-auto pb-2 md:pb-0">
+<select class="bg-surface-container-low border border-outline-variant/30 rounded-xl px-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary transition-colors">
+<option value="">All Plan Types</option>
+<option value="annual_vip">Annual VIP</option>
+<option value="monthly_pro">Monthly Pro</option>
+<option value="quarterly_fit">Quarterly Fit</option>
+</select>
+<select class="bg-surface-container-low border border-outline-variant/30 rounded-xl px-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary transition-colors">
+<option value="">All Statuses</option>
+<option value="active">Active</option>
+<option value="expired">Expired</option>
+<option value="paused">Paused</option>
+<option value="upcoming">Upcoming</option>
+</select>
+<button class="inline-flex items-center space-x-2 bg-surface-container-high hover:bg-surface-container-highest text-on-surface px-4 py-2.5 rounded-xl text-label-lg transition-colors border border-outline-variant/20">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+<span>More Filters</span>
+</button>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface-container rounded-xl border border-outline-variant/20 overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/20 bg-surface-container-low text-on-surface-variant text-label-md uppercase tracking-wider">
+<th class="py-4 px-6 font-semibold">Member Name &amp; Photo</th>
+<th class="py-4 px-6 font-semibold">Contact Info</th>
+<th class="py-4 px-6 font-semibold">Membership Plan</th>
+<th class="py-4 px-6 font-semibold">Valid Until</th>
+<th class="py-4 px-6 font-semibold">Status</th>
+<th class="py-4 px-6 font-semibold text-right">Quick Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 text-body-md text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-4 px-6 flex items-center space-x-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Professional studio portrait of Sarah Jenkins, a fit athletic woman with a welcoming smile, wearing a dark athletic workout top in a clean gym setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqPJGQt4aSOx2q6OMP4fkasYxX9Jo1w7sjPVnTwvMXAsJGLet_y0XUgsuVCYLAwvQKcCopV6_MVei_CX8DYFXtknWFQE-1PS0GAGpAaXu_wrYvNUAKVyxrj4xSBrvEDF6r3XFXtj4zdqShlech2OG7Bm_b15BN2cebtS3Fx5i1lbK67KyIcFxpIa_60f05xHfTc0K-z0nuG8MTuFAh6O9PNkgygRJMsNXO-0E003E"/>
+<div>
+<p class="font-medium text-on-surface">Sarah Jenkins</p>
+<p class="text-label-md text-on-surface-variant">ID: #IF-88231</p>
+</div>
+</td>
+<td class="py-4 px-6">
+<p class="text-on-surface">+1 (555) 234-5678</p>
+<p class="text-label-md text-on-surface-variant">sarah.j@example.com</p>
+</td>
+<td class="py-4 px-6">
+<span class="font-medium">Annual VIP</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">
+                    Oct 14, 2025
+                  </td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-primary/10 text-primary border border-primary/20">
+                      Active
+                    </span>
+</td>
+<td class="py-4 px-6 text-right space-x-1">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" title="View Profile">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-primary transition-colors" title="Record Visit">
+<span class="material-symbols-outlined text-lg">how_to_reg</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" title="Edit Member">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-4 px-6 flex items-center space-x-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Clean corporate portrait of David Ross, a middle-aged athletic man with short graying hair and a confident expression, wearing a stylish polo shirt." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAANOqO0u5oqPjNTbbYaxpxGoQ6d56WMKolY9izNHa4TdD_7XafDYK9zeB2WziIrSj2E-M0xWur2Y1nI9fXUWmZJKnD6aPqwL75wiUw6pa7e3t3pSZkx-_5dzxsnTGv47WUyr2onpnUBnzqe_P2hcoAoyjUpE_FoUsuiZ2ndWc1NsJ2KPxjCgesZnS7KOo6dR25InGwtVhph3wXcnAp7-SdZbgow6456uFV9Tr6jY0"/>
+<div>
+<p class="font-medium text-on-surface">David Ross</p>
+<p class="text-label-md text-on-surface-variant">ID: #IF-88232</p>
+</div>
+</td>
+<td class="py-4 px-6">
+<p class="text-on-surface">+1 (555) 345-6789</p>
+<p class="text-label-md text-on-surface-variant">d.ross@example.com</p>
+</td>
+<td class="py-4 px-6">
+<span class="font-medium">Monthly Pro</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">
+                    Nov 02, 2024
+                  </td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-primary/10 text-primary border border-primary/20">
+                      Active
+                    </span>
+</td>
+<td class="py-4 px-6 text-right space-x-1">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" title="View Profile">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-primary transition-colors" title="Record Visit">
+<span class="material-symbols-outlined text-lg">how_to_reg</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" title="Edit Member">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-4 px-6 flex items-center space-x-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="High-quality profile photo of Robert Fox, a rugged athletic man with a well-groomed beard, wearing a casual gym jacket." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDpeJ1TsPQ8lfRcyijU1UoUMopIqlHgXF_UeQPtzFiWXZHq2u1pSESCU6JH0M5ow7nM5-NqcIVOhtqwnddWvLXYCfKFNcR68QFCo5_z0h6DCSI95l_BAp0BMIa0o1AX9feCwdTZoOeJG0w-S0foGqvOgm726iPQ5Ii8Z_nSMFuwjwlOe0qf8MV7vKhNlvgYHdEalp0FoMsMR3xO1GBgn1mjWkC9TmYnDxlLWVX2nQ"/>
+<div>
+<p class="font-medium text-on-surface">Robert Fox</p>
+<p class="text-label-md text-on-surface-variant">ID: #IF-88233</p>
+</div>
+</td>
+<td class="py-4 px-6">
+<p class="text-on-surface">+1 (555) 456-7890</p>
+<p class="text-label-md text-on-surface-variant">robert.f@example.com</p>
+</td>
+<td class="py-4 px-6">
+<span class="font-medium">Quarterly Fit</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">
+                    Aug 19, 2024
+                  </td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-error/10 text-error border border-error/20">
+                      Expired
+                    </span>
+</td>
+<td class="py-4 px-6 text-right space-x-1">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" title="View Profile">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-primary transition-colors" title="Record Visit">
+<span class="material-symbols-outlined text-lg">how_to_reg</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" title="Edit Member">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-4 px-6 flex items-center space-x-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Professional profile image of Emily Watson, a young female athlete with a focused expression, wearing sportswear against a studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrFNX1gn24nzzYOBOS4ZUCR0Qk3IVM1LsGZ7ThfSuFbUkEiLpz8en4E8jIE4990nuENLkm_cOfqOP9OKAjklZR9jlEXWqeMQgtPmTK6CrzxTRPaEdFaVNkaOWvojYyMMop153AWA7cUepE2cZ12ZeNeJHvKAiGWQLP2YSZy77JZY4NXZGpNDSv4686JkwJGrbjZcPvWIcj4-AaHmpIjsA2QA9f_7SxX1XEogcF8u4"/>
+<div>
+<p class="font-medium text-on-surface">Emily Watson</p>
+<p class="text-label-md text-on-surface-variant">ID: #IF-88234</p>
+</div>
+</td>
+<td class="py-4 px-6">
+<p class="text-on-surface">+1 (555) 567-8901</p>
+<p class="text-label-md text-on-surface-variant">emily.w@example.com</p>
+</td>
+<td class="py-4 px-6">
+<span class="font-medium">Annual VIP</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">
+                    Dec 30, 2025
+                  </td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-primary/10 text-primary border border-primary/20">
+                      Active
+                    </span>
+</td>
+<td class="py-4 px-6 text-right space-x-1">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" title="View Profile">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-primary transition-colors" title="Record Visit">
+<span class="material-symbols-outlined text-lg">how_to_reg</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" title="Edit Member">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-4 px-6 flex items-center space-x-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Studio headshot portrait of Michael Chang, an energetic fitness enthusiast wearing a modern athletic top with crisp lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5E16eRplG-s2hNKKXm98KtIwvBFSsIIaqKHt8hwBWGC_NsXPOFtclqUfu_bM0AMRCJwVfz61rYmEOO_q7kS4TJHWOlEyDqjxfENElVfgWlOZhqah1cP3MickQT6wdpfgx0pUekS79nYr6JdilDdbKFgauIJmRDWZFeyS6y_ckGQAukb2M9WtQ7VybQZjtbbpRWgoGs9NZT_wCEGKEi0Lx6d_6Y03Zsnj725cEolY"/>
+<div>
+<p class="font-medium text-on-surface">Michael Chang</p>
+<p class="text-label-md text-on-surface-variant">ID: #IF-88235</p>
+</div>
+</td>
+<td class="py-4 px-6">
+<p class="text-on-surface">+1 (555) 678-9012</p>
+<p class="text-label-md text-on-surface-variant">michael.c@example.com</p>
+</td>
+<td class="py-4 px-6">
+<span class="font-medium">Monthly Pro</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">
+                    Sep 15, 2024
+                  </td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-secondary/20 text-secondary border border-secondary/30">
+                      Paused
+                    </span>
+</td>
+<td class="py-4 px-6 text-right space-x-1">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" title="View Profile">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-primary transition-colors" title="Record Visit">
+<span class="material-symbols-outlined text-lg">how_to_reg</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" title="Edit Member">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-4 px-6 flex items-center space-x-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Professional studio portrait of Jessica Taylor, a cheerful athletic woman with blonde hair tied back, wearing a sleek activewear shirt." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgQXM8hvUGtZFshTpSoh_CzffolVjvbdKy8Wt0zt7FQNTJfGJ0StsJGwPXnccleyk4jlxwfGmRMl-WRLnuLT63jObSto8uMazdPJhnwyPuvoT6Dv7JfLVHGF3K1_OwbeeGRhSHF9HkNWclaQ_dU1G1Ext_ChCevXFFv3C60XJ88bsoaO65pdHuVaiWLUigPrR8T9vamgkKCToJaN8tv4BRE46RvAGc-OCZT_GiomA"/>
+<div>
+<p class="font-medium text-on-surface">Jessica Taylor</p>
+<p class="text-label-md text-on-surface-variant">ID: #IF-88236</p>
+</div>
+</td>
+<td class="py-4 px-6">
+<p class="text-on-surface">+1 (555) 789-0123</p>
+<p class="text-label-md text-on-surface-variant">jessica.t@example.com</p>
+</td>
+<td class="py-4 px-6">
+<span class="font-medium">Quarterly Fit</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">
+                    Oct 30, 2024
+                  </td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-tertiary/10 text-tertiary border border-tertiary/20">
+                      Upcoming
+                    </span>
+</td>
+<td class="py-4 px-6 text-right space-x-1">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" title="View Profile">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-primary transition-colors" title="Record Visit">
+<span class="material-symbols-outlined text-lg">how_to_reg</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" title="Edit Member">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination & Total Members Footer -->
+<div class="px-6 py-4 bg-surface-container-low border-t border-outline-variant/20 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-body-sm text-on-surface-variant">
+              Showing <span class="font-semibold text-on-surface">1–6</span> of <span class="font-semibold text-on-surface">1,248</span> total members
+            </p>
+<div class="flex items-center space-x-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest/40 text-on-surface-variant opacity-50 cursor-not-allowed text-label-md" disabled="">
+                Previous
+              </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-semibold text-label-md">1</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-container-highest/80 text-on-surface text-label-md transition-colors">2</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-container-highest/80 text-on-surface text-label-md transition-colors">3</button>
+<span class="text-on-surface-variant px-1">...</span>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-container-highest/80 text-on-surface text-label-md transition-colors">208</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-container-highest/80 text-on-surface text-label-md transition-colors">
+                Next
+              </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
